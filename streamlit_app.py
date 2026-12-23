@@ -39,6 +39,19 @@ if ingredients_list:
 
 
 # New section to display smoothiefroot nutrition information
-import requests  
-smoothiefroot_response = requests.get("https://my.smoothiefroot.com/api/fruit/watermelon",timeout=10)  
-st.text(smoothiefroot_response.json())
+import streamlit as st
+import requests
+
+url = "https://my.smoothiefroot.com/api/fruit/watermelon"
+
+try:
+    st.write("URL being requested:", repr(url))
+
+    response = requests.get(url, timeout=10)
+    response.raise_for_status()
+
+    st.success("API connection successful!")
+    st.json(response.json())
+
+except requests.exceptions.RequestException as e:
+    st.error(f"API request failed: {e}")
