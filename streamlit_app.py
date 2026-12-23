@@ -46,6 +46,10 @@ url = "https://my.smoothiefroot.com/api/fruit/watermelon"
 
 try:
     st.write("URL being requested:", repr(url))
+    st.write("URL:", repr(url))
+    st.write("First character:", repr(url[0]))
+    st.write("URL length:", len(url))
+    st.write("URL character codes:", [ord(c) for c in url])
 
     response = requests.get(url, timeout=10)
     response.raise_for_status()
